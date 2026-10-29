@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,422 +7,378 @@
     <title>Rita Cabrita - A Trilha Sonora do Seu Churrasco</title>
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- ESTILIZAÇÃO DA BARRA DE ROLAGEM DOURADA E VISÍVEL -->
     <style>
-      .custom-scrollbar::-webkit-scrollbar {
-        height: 10px; /* Altura da barra de rolagem horizontal */
-      }
-      .custom-scrollbar::-webkit-scrollbar-track {
-        background: #18181b; /* Fundo cinza escuro */
-        border-radius: 8px;
-      }
-      .custom-scrollbar::-webkit-scrollbar-thumb {
-        background: #f59e0b; /* Dourado / Âmbar chamativo */
-        border-radius: 8px;
-      }
-      .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-        background: #d97706;
-      }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #18181b;
+            border-radius: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 8px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #d97706;
+        }
     </style>
 </head>
+
 <body class="bg-[#0d0d0d] text-gray-200 font-sans selection:bg-amber-500 selection:text-black">
 
-    <!-- NAV BAR / CABEÇALHO -->
+    <!-- CABEÇALHO -->
     <nav class="border-b border-zinc-800 bg-[#121212]/90 backdrop-blur sticky top-0 z-50">
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="flex items-center">
                 <img src="logoritacabrita.png" alt="Rita Cabrita Logo" class="h-14 w-auto object-contain">
             </div>
+
             <div class="space-x-6 text-sm font-medium">
                 <a href="#inicio" class="hover:text-amber-500 transition">Início</a>
                 <a href="#musicas" class="hover:text-amber-500 transition">Músicas</a>
-                <a href="#looks" class="hover:text-amber-500 transition">Looks</a>
             </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION (INÍCIO) COM IMAGEM DE FUNDO PERSONALIZADA -->
-    <header id="inicio" class="relative py-28 text-center px-4 overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: linear-gradient(to bottom, rgba(13, 13, 13, 0.55), #0d0d0d), url('ritalayout.jpg');">
+    <!-- BANNER PRINCIPAL -->
+    <header
+        id="inicio"
+        class="relative py-28 text-center px-4 overflow-hidden bg-cover bg-center bg-no-repeat"
+        style="background-image: linear-gradient(to bottom, rgba(13, 13, 13, 0.55), #0d0d0d), url('ritalayout.jpg');"
+    >
         <div class="max-w-3xl mx-auto relative z-10 my-8">
-            <p class="text-amber-500 uppercase tracking-widest text-xs font-bold mb-3">SERTANEJO, FORRÓ & VERDADE</p>
-            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight shadow-sm">Rita Cabrita <br><span class="text-amber-500">A Trilha Sonora do Seu Churrasco</span></h1>
+
+            <p class="text-amber-500 uppercase tracking-widest text-xs font-bold mb-3">
+                SERTANEJO, FORRÓ & VERDADE
+            </p>
+
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight shadow-sm">
+                Rita Cabrita
+                <br>
+                <span class="text-amber-500">
+                    A Trilha Sonora do Seu Churrasco
+                </span>
+            </h1>
+
             <p class="text-gray-100 text-lg mb-8 max-w-xl mx-auto bg-black/50 backdrop-blur-sm p-4 rounded-xl inline-block font-medium">
                 Do piseiro pesado ao sertanejo, o ritmo perfeito pra ligar o som no talo e reunir a galera.
             </p>
+
             <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="bg-[#1DB954] hover:bg-[#1ed760] text-black font-black px-8 py-4 rounded-full transition flex items-center justify-center gap-2 shadow-lg">
+                <a
+                    href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bg-[#1DB954] hover:bg-[#1ed760] text-black font-black px-8 py-4 rounded-full transition flex items-center justify-center gap-2 shadow-lg"
+                >
                     🎧 Ouvir no Spotify
                 </a>
-                <a href="#looks" class="bg-black/60 border-2 border-amber-500 text-amber-500 hover:bg-amber-500 hover:text-black font-bold px-8 py-4 rounded-full transition backdrop-blur-sm">
-                    🤠 Conhecer os Looks
-                </a>
             </div>
+
         </div>
     </header>
 
-    <!-- SEÇÃO LANÇAMENTOS / ÁLBUNS -->
+    <!-- LANÇAMENTOS OFICIAIS -->
     <section id="musicas" class="max-w-6xl mx-auto px-4 py-16 relative">
-        <h2 class="text-3xl font-black text-center text-white mb-2 tracking-tight">Lançamentos Oficiais</h2>
-        <p class="text-center text-amber-500 text-sm mb-8 uppercase tracking-wider font-semibold">🔥 BOTA ESSA PRA TOCAR PERTO DO AMIGO QUE FEZ O 'L' DE LASCADO</p>
 
-        <!-- CONTAINER RELATIVO PARA AS SETAS E CARROSSEL -->
+        <h2 class="text-3xl font-black text-center text-white mb-2 tracking-tight">
+            Lançamentos Oficiais
+        </h2>
+
+        <p class="text-center text-amber-500 text-sm mb-8 uppercase tracking-wider font-semibold">
+            🔥 BOTA ESSA PRA TOCAR PERTO DO AMIGO QUE FEZ O 'L' DE LASCADO
+        </p>
+
         <div class="relative group">
 
-            <!-- SETA ESQUERDA (DESKTOP/TABLET) -->
-            <button onclick="document.getElementById('carousel-albuns').scrollBy({left: -320, behavior: 'smooth'})" 
-                    class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path></svg>
+            <!-- SETA ESQUERDA -->
+            <button
+                type="button"
+                aria-label="Ver músicas anteriores"
+                onclick="document.getElementById('carousel-albuns').scrollBy({left: -320, behavior: 'smooth'})"
+                class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer"
+            >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path>
+                </svg>
             </button>
 
-            <!-- CONTAINER DO CARROSSEL DE ÁLBUNS -->
-            <div id="carousel-albuns" class="custom-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 pt-2">
-                
-                <!-- CAPA 01 -->
+            <!-- CARROSSEL DE MÚSICAS -->
+            <div
+                id="carousel-albuns"
+                class="custom-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 pt-2"
+            >
+
+                <!-- MÚSICA 01 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="cade-cade.png" alt="Cadê, Cadê?" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
                             <h3 class="text-xl font-bold text-white mb-2">Cadê, Cadê?</h3>
-                            <p class="text-gray-400 text-sm mb-4">Cadê a picanha, cadê a cerveja? A pergunta que não quer calar na boca do povo!</p>
+                            <p class="text-gray-400 text-sm mb-4">
+                                Cadê a picanha, cadê a cerveja? A pergunta que não quer calar na boca do povo!
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 02 -->
+                <!-- MÚSICA 02 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="da-tal-picanha-ninguem-viu-nem-a-cor.png" alt="Da Tal Picanha Ninguém Viu Nem a Cor" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Da Tal Picanha Ninguém Viu Nem a Cor</h3>
-                            <p class="text-gray-400 text-sm mb-4">Cadê a carne da grelha? A promessa que sumiu virou o maior hit do churrasco!</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                Da Tal Picanha Ninguém Viu Nem a Cor
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                Cadê a carne da grelha? A promessa que sumiu virou o maior hit do churrasco!
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 03 -->
+                <!-- MÚSICA 03 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="entao-para-nao-taxa.png" alt="Então Para, Não Taxa!" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Então Para, Não Taxa!</h3>
-                            <p class="text-gray-400 text-sm mb-4">Aquele protesto bem-humorado em ritmo de piseiro pra cantar junto no churrasco.</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                Então Para, Não Taxa!
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                Aquele protesto bem-humorado em ritmo de piseiro pra cantar junto no churrasco.
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 04 -->
+                <!-- MÚSICA 04 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="se-deu-mal-se-deu-mal.png" alt="Se Deu Mal, Se Deu Mal!" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Se Deu Mal, Se Deu Mal!</h3>
-                            <p class="text-gray-400 text-sm mb-4">Modão direto ao ponto sobre o arrependimento e a conta que chegou.</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                Se Deu Mal, Se Deu Mal!
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                Modão direto ao ponto sobre o arrependimento e a conta que chegou.
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 05 -->
+                <!-- MÚSICA 05 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="fez-o-l-e-se-ferrou.png" alt="Fez o L e Se Ferrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Fez o L e Se Ferrou</h3>
-                            <p class="text-gray-400 text-sm mb-4">Forró estourado pra dedicar pro colega que ainda tá tentando justificar.</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                Fez o L e Se Ferrou
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                Forró estourado pra dedicar pro colega que ainda tá tentando justificar.
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 06 -->
+                <!-- MÚSICA 06 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="fez-o-l-e-de-lascado.png" alt="Fez o L de Lascado" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Fez o L de Lascado</h3>
-                            <p class="text-gray-400 text-sm mb-4">Hit pra aumentar o volume e dar aquela risada com a turma.</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                Fez o L de Lascado
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                Hit pra aumentar o volume e dar aquela risada com a turma.
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 07 -->
+                <!-- MÚSICA 07 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="me-ferrei-me-ferrei.png" alt="Me Ferrei, Me Ferrei!" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Me Ferrei, Me Ferrei!</h3>
-                            <p class="text-gray-400 text-sm mb-4">O desabafo ritmado do trabalhador que sentiu a pesada conta no final do mês.</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                Me Ferrei, Me Ferrei!
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                O desabafo ritmado do trabalhador que sentiu a pesada conta no final do mês.
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 08 -->
+                <!-- MÚSICA 08 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="e-o-imposto-vem-que-vem.png" alt="E o Imposto Vem Que Vem" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">E o Imposto Vem Que Vem</h3>
-                            <p class="text-gray-400 text-sm mb-4">A taxa em cima de taxa gravada no ritmo contagiante do piseiro.</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                E o Imposto Vem Que Vem
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                A taxa em cima de taxa gravada no ritmo contagiante do piseiro.
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
-                <!-- CAPA 09 -->
+                <!-- MÚSICA 09 -->
                 <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
+
                     <div class="aspect-square w-full overflow-hidden bg-zinc-900">
                         <img src="so-sobrou-o-osso-pra-chupar.png" alt="Só Sobrou o Osso pra Chupar" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
+
                     <div class="p-6 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Só Sobrou o Osso pra Chupar</h3>
-                            <p class="text-gray-400 text-sm mb-4">Quando o churrasco encolhe e o bolso chora, o modão entra em cena.</p>
+                            <h3 class="text-xl font-bold text-white mb-2">
+                                Só Sobrou o Osso pra Chupar
+                            </h3>
+
+                            <p class="text-gray-400 text-sm mb-4">
+                                Quando o churrasco encolhe e o bolso chora, o modão entra em cena.
+                            </p>
                         </div>
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg" target="_blank" class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">🎧 Ouvir no Spotify →</a>
+
+                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
+                            🎧 Ouvir no Spotify →
+                        </a>
                     </div>
                 </div>
 
             </div>
 
-            <!-- SETA DIREITA (DESKTOP/TABLET) -->
-            <button onclick="document.getElementById('carousel-albuns').scrollBy({left: 320, behavior: 'smooth'})" 
-                    class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
+            <!-- SETA DIREITA -->
+            <button
+                type="button"
+                aria-label="Ver próximas músicas"
+                onclick="document.getElementById('carousel-albuns').scrollBy({left: 320, behavior: 'smooth'})"
+                class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer"
+            >
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7-7"></path>
+                </svg>
             </button>
 
         </div>
 
-        <!-- INDICADOR MOBILE -->
+        <!-- INDICADOR PARA CELULARES -->
         <div class="flex md:hidden items-center justify-center gap-2 mt-4 bg-amber-500/10 border border-amber-500/30 py-2.5 px-4 rounded-xl text-amber-500 font-bold text-xs tracking-wider uppercase animate-pulse">
             <span>👈</span>
             <span>DESLIZE PARA OS LADOS PARA VER MAIS LANÇAMENTOS</span>
             <span>👉</span>
         </div>
+
     </section>
 
-    <!-- SEÇÃO LOOKS COM CARROSSEL E NOVO TÍTULO E BOTÕES -->
-    <section id="looks" class="max-w-6xl mx-auto px-4 py-16 relative border-t border-zinc-800/60">
-        <h2 class="text-3xl font-black text-center text-white mb-2 tracking-tight">
-            Looks Mais Baratos que 1kg de Picanha
-        </h2>
-        <p class="text-center text-amber-500 text-xs md:text-sm mb-6 uppercase tracking-wider font-semibold">
-            🥩 A PICANHA NÃO VEIO, MAS O ESTILO TÁ GARANTIDO SEM FALIR O SEU BOLSO!
-        </p>
-
-        <!-- CONTAINER RELATIVO PARA AS SETAS E CARROSSEL -->
-        <div class="relative group">
-
-            <!-- SETA ESQUERDA (DESKTOP/TABLET) -->
-            <button onclick="document.getElementById('carousel-looks').scrollBy({left: -320, behavior: 'smooth'})" 
-                    class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path></svg>
-            </button>
-
-            <!-- CONTAINER DO CARROSSEL DE LOOKS -->
-            <div id="carousel-looks" class="custom-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 pt-2">
-                
-                <!-- LOOK 100 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[350px] bg-[#121212] border border-zinc-800 rounded-3xl p-4 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <img src="look100.png" alt="Look 100" class="w-full h-[380px] object-cover rounded-2xl mb-4">
-                        <span class="text-xs text-amber-500 font-bold uppercase tracking-wider">LOOK 100 • ESTILO PATROA</span>
-                        <h3 class="text-xl font-black text-white mt-1 mb-2">Elegância do Boleto Pago</h3>
-                        <p class="text-xs text-gray-400 mb-6 leading-relaxed">
-                            Vestido estampado com acabamento em franja na barra. Visual marcante pra fingir costume na resenha com elegância.
-                        </p>
-                    </div>
-                    
-                    <div class="space-y-3">
-                        <a href="https://onelink.shein.com/45/5xd8who8fhtw" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👗 Vestido do Piseiro</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/18dKq7n" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">🤠 Chapéu 'Pisa Menos'</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/1DRtspE" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👢 Bota Espanta-Crise</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- LOOK 101 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[350px] bg-[#121212] border border-zinc-800 rounded-3xl p-4 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <img src="look101.png" alt="Look 101" class="w-full h-[380px] object-cover rounded-2xl mb-4">
-                        <span class="text-xs text-amber-500 font-bold uppercase tracking-wider">LOOK 101 • MODO SOBREVIVÊNCIA</span>
-                        <h3 class="text-xl font-black text-white mt-1 mb-2">Campestre 'A Crise Tá Bruta'</h3>
-                        <p class="text-xs text-gray-400 mb-6 leading-relaxed">
-                            Vestido branco de babados estilo camponesa chique. Leve, fluido e bem mais em conta do que ir ao mercado no fim de semana.
-                        </p>
-                    </div>
-
-                    <div class="space-y-3">
-                        <a href="https://onelink.shein.com/45/5xdds1g8qwpp" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👗 Paninho pra Arrasar</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/2wkseY6" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">🤠 Chapéu de Respeito</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/2vutzTp" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👢 Bota Pisada Forte</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- LOOK 102 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[350px] bg-[#121212] border border-zinc-800 rounded-3xl p-4 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <img src="look102.png" alt="Look 102" class="w-full h-[380px] object-cover rounded-2xl mb-4">
-                        <span class="text-xs text-amber-500 font-bold uppercase tracking-wider">LOOK 102 • VALE-REFEIÇÃO</span>
-                        <h3 class="text-xl font-black text-white mt-1 mb-2">Luxo no Carnê</h3>
-                        <p class="text-xs text-gray-400 mb-6 leading-relaxed">
-                            Vestido terracota longo de mangas e cinto com fivela. Presença garantida no piseiro antes que resolvam taxar até a sola da bota.
-                        </p>
-                    </div>
-
-                    <div class="space-y-3">
-                        <a href="https://onelink.shein.com/45/5xdew3rtjcqx" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👗 Look Sem Imposto</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/1adAqYm" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">🤠 Cobertura de Boiadeiro</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/2sXmC7V" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👢 Bota Morde-Calcanhar</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- LOOK 103 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[350px] bg-[#121212] border border-zinc-800 rounded-3xl p-4 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <img src="look103.png" alt="Look 103" class="w-full h-[380px] object-cover rounded-2xl mb-4">
-                        <span class="text-xs text-amber-500 font-bold uppercase tracking-wider">LOOK 103 • MODO CORAGEM</span>
-                        <h3 class="text-xl font-black text-white mt-1 mb-2">Preto Nada Básico</h3>
-                        <p class="text-xs text-gray-400 mb-6 leading-relaxed">
-                            Vestido preto longo com fendas ousadas e amarrações frontais. Pra chegar impondo respeito no churrasco.
-                        </p>
-                    </div>
-
-                    <div class="space-y-3">
-                        <a href="https://onelink.shein.com/45/5xdmpxcr48q1" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👗 Look Anticrise</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/1adAqYm" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">🤠 Chapéu Country</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/1ScGcRY" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👢 Bota Espanta-Crise</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- LOOK 104 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[350px] bg-[#121212] border border-zinc-800 rounded-3xl p-4 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <img src="look104.png" alt="Look 104" class="w-full h-[380px] object-cover rounded-2xl mb-4">
-                        <span class="text-xs text-amber-500 font-bold uppercase tracking-wider">LOOK 104 • RANCHERA CHIQUE</span>
-                        <h3 class="text-xl font-black text-white mt-1 mb-2">Paisley do Rancho</h3>
-                        <p class="text-xs text-gray-400 mb-6 leading-relaxed">
-                            Vestido marrom estampado mullet com decote franzido. Perfeito pra dançar um forrozinho até alta madrugada.
-                        </p>
-                    </div>
-
-                    <div class="space-y-3">
-                        <a href="https://onelink.shein.com/45/5xdnzf0els8x" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👗 Vestido do Piseiro</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/1adAqYm" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">🤠 Chapéu Country</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/1ScGcRY" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👢 Bota Espanta-Crise</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- LOOK 105 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[350px] bg-[#121212] border border-zinc-800 rounded-3xl p-4 flex flex-col justify-between shadow-xl">
-                    <div>
-                        <img src="look105.png" alt="Look 105" class="w-full h-[380px] object-cover rounded-2xl mb-4">
-                        <span class="text-xs text-amber-500 font-bold uppercase tracking-wider">LOOK 105 • OUSADIA SERTANEJA</span>
-                        <h3 class="text-xl font-black text-white mt-1 mb-2">Estilo Destemida</h3>
-                        <p class="text-xs text-gray-400 mb-6 leading-relaxed">
-                            Vestido marcante com caimento fluido e detalhes modernos. Ideal pra dar aquele destaque e curtir a resenha com muita atitude.
-                        </p>
-                    </div>
-
-                    <div class="space-y-3">
-                        <a href="https://onelink.shein.com/45/5xdq7fpj8x1e" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👗 Vestido Estilo Piseiro</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/2bigs96" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">🤠 Chapéu Especial</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                        <a href="https://meli.la/33DzhKz" target="_blank" class="w-full bg-amber-500 hover:bg-amber-400 border-b-4 border-amber-700 hover:border-amber-600 active:translate-y-1 active:border-b-0 rounded-xl p-3 flex justify-between items-center text-xs font-black text-black shadow-lg shadow-amber-500/25 transition-all duration-150">
-                            <span class="truncate pr-2">👢 Bota Top da Galáxia</span>
-                            <span class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-[10px] uppercase font-black tracking-wide shrink-0 animate-pulse shadow-sm">Ver Oferta 🔥</span>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- SETA DIREITA (DESKTOP/TABLET) -->
-            <button onclick="document.getElementById('carousel-looks').scrollBy({left: 320, behavior: 'smooth'})" 
-                    class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7 7"></path></svg>
-            </button>
-
-        </div>
-
-        <!-- INDICADOR MOBILE -->
-        <div class="flex md:hidden items-center justify-center gap-2 mt-4 bg-amber-500/10 border border-amber-500/30 py-2.5 px-4 rounded-xl text-amber-500 font-bold text-xs tracking-wider uppercase animate-pulse">
-            <span>👈</span>
-            <span>DESLIZE PARA OS LADOS PARA VER MAIS LOOKS</span>
-            <span>👉</span>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
+    <!-- RODAPÉ -->
     <footer class="border-t border-zinc-800 bg-[#121212] py-8 text-center text-xs text-gray-500">
         <p>© Rita Cabrita. Todos os direitos reservados.</p>
     </footer>

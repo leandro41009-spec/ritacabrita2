@@ -4,383 +4,733 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rita Cabrita - A Trilha Sonora do Seu Churrasco</title>
+
+    <title>Rita Cabrita | A Trilha Sonora do Seu Churrasco</title>
+    <meta name="description" content="Ouça os lançamentos oficiais da Rita Cabrita. Sertanejo, forró, piseiro e muito humor para animar seu churrasco.">
+
     <script src="https://cdn.tailwindcss.com"></script>
 
     <style>
-        .custom-scrollbar::-webkit-scrollbar {
-            height: 10px;
+        html {
+            scroll-behavior: smooth;
         }
 
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: #18181b;
-            border-radius: 8px;
+        body {
+            background: #0d0d0d;
         }
 
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #f59e0b;
-            border-radius: 8px;
+        /* CARDS DE MÚSICAS */
+
+        .music-card {
+            background: linear-gradient(160deg, #191919 0%, #111111 75%);
+            border: 1px solid #303030;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
         }
 
-        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #d97706;
+        .music-card:hover {
+            transform: translateY(-6px);
+            border-color: #f59e0b;
+            box-shadow: 0 12px 35px rgba(245, 158, 11, 0.10);
+        }
+
+        .music-cover {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .music-card:hover .music-cover {
+            transform: scale(1.04);
+        }
+
+        .music-cover-wrapper {
+            overflow: hidden;
+            background: #171717;
+        }
+
+        .music-info {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .music-title {
+            color: #ffffff;
+            font-size: 1.18rem;
+            line-height: 1.4;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .music-description {
+            color: #a1a1aa;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        /* BOTÃO SPOTIFY 3D */
+
+        .spotify-3d {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            width: 100%;
+            min-height: 51px;
+            padding: 13px 16px;
+
+            background: linear-gradient(
+                180deg,
+                #35f783 0%,
+                #1ed760 42%,
+                #0baf43 100%
+            );
+
+            border: 1px solid #48ff91;
+            border-bottom: 5px solid #08772f;
+            border-radius: 12px;
+
+            color: #06250f;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 900;
+            letter-spacing: 0.2px;
+
+            box-shadow:
+                0 6px 0 #064c22,
+                0 9px 20px rgba(29, 185, 84, 0.25),
+                inset 0 2px 2px rgba(255, 255, 255, 0.55);
+
+            animation: spotifyPulse 2.4s ease-in-out infinite;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .spotify-3d:hover {
+            background: linear-gradient(
+                180deg,
+                #65ffab 0%,
+                #2cf47b 50%,
+                #12be50 100%
+            );
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 0 #064c22,
+                0 13px 30px rgba(29, 185, 84, 0.45),
+                inset 0 2px 3px rgba(255, 255, 255, 0.6);
+        }
+
+        .spotify-3d:active {
+            transform: translateY(5px);
+            border-bottom-width: 2px;
+
+            box-shadow:
+                0 1px 0 #064c22,
+                0 3px 10px rgba(29, 185, 84, 0.2);
+        }
+
+        .spotify-3d:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        @keyframes spotifyPulse {
+            0%, 100% {
+                box-shadow:
+                    0 6px 0 #064c22,
+                    0 9px 20px rgba(29, 185, 84, 0.20),
+                    0 0 0 0 rgba(29, 185, 84, 0.28),
+                    inset 0 2px 2px rgba(255, 255, 255, 0.55);
+            }
+
+            50% {
+                box-shadow:
+                    0 6px 0 #064c22,
+                    0 11px 25px rgba(29, 185, 84, 0.38),
+                    0 0 0 7px rgba(29, 185, 84, 0),
+                    inset 0 2px 2px rgba(255, 255, 255, 0.55);
+            }
+        }
+
+        /* BOTÃO PRINCIPAL */
+
+        .hero-spotify {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 16px 34px;
+
+            background: linear-gradient(
+                180deg,
+                #35f783,
+                #1db954
+            );
+
+            color: #08250f;
+            font-weight: 900;
+            border-radius: 50px;
+            border-bottom: 5px solid #08772f;
+
+            box-shadow:
+                0 6px 0 #064c22,
+                0 10px 25px rgba(29, 185, 84, 0.3);
+
+            animation: spotifyPulse 2.4s ease-in-out infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-spotify:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-spotify:active {
+            transform: translateY(4px);
+        }
+
+        .hero-spotify:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        /* SEPARADOR ENTRE AS LINHAS */
+
+        .music-row-divider {
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(245, 158, 11, 0.35),
+                transparent
+            );
+            margin: 36px 0;
+        }
+
+        @media (max-width: 767px) {
+            .music-row-divider {
+                margin: 26px 0;
+            }
+
+            .music-info {
+                padding: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .spotify-3d,
+            .hero-spotify {
+                animation: none;
+            }
+
+            .music-card,
+            .music-cover,
+            .spotify-3d,
+            .hero-spotify {
+                transition: none;
+            }
         }
     </style>
 </head>
 
-<body class="bg-[#0d0d0d] text-gray-200 font-sans selection:bg-amber-500 selection:text-black">
+<body class="text-gray-200 font-sans selection:bg-amber-500 selection:text-black">
 
-    <!-- CABEÇALHO -->
-    <nav class="border-b border-zinc-800 bg-[#121212]/90 backdrop-blur sticky top-0 z-50">
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
+
+    <nav class="border-b border-zinc-800 bg-[#121212]/95 backdrop-blur sticky top-0 z-50">
+
         <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
-            <div class="flex items-center">
-                <img src="logoritacabrita.png" alt="Rita Cabrita Logo" class="h-14 w-auto object-contain">
+
+            <a href="#inicio" aria-label="Voltar ao início">
+                <img
+                    src="logoritacabrita.png"
+                    alt="Logo Rita Cabrita"
+                    class="h-14 w-auto object-contain"
+                >
+            </a>
+
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="#inicio" class="hover:text-amber-500 transition">
+                    Início
+                </a>
+
+                <a href="#musicas" class="hover:text-amber-500 transition">
+                    Músicas
+                </a>
             </div>
 
-            <div class="space-x-6 text-sm font-medium">
-                <a href="#inicio" class="hover:text-amber-500 transition">Início</a>
-                <a href="#musicas" class="hover:text-amber-500 transition">Músicas</a>
-            </div>
         </div>
     </nav>
 
-    <!-- BANNER PRINCIPAL -->
+    <!-- =====================================
+         BANNER PRINCIPAL
+    ====================================== -->
+
     <header
         id="inicio"
         class="relative py-28 text-center px-4 overflow-hidden bg-cover bg-center bg-no-repeat"
-        style="background-image: linear-gradient(to bottom, rgba(13, 13, 13, 0.55), #0d0d0d), url('ritalayout.jpg');"
+        style="background-image: linear-gradient(to bottom, rgba(13,13,13,0.55), #0d0d0d), url('ritalayout.jpg');"
     >
+
         <div class="max-w-3xl mx-auto relative z-10 my-8">
 
             <p class="text-amber-500 uppercase tracking-widest text-xs font-bold mb-3">
                 SERTANEJO, FORRÓ & VERDADE
             </p>
 
-            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight shadow-sm">
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight">
+
                 Rita Cabrita
+
                 <br>
+
                 <span class="text-amber-500">
                     A Trilha Sonora do Seu Churrasco
                 </span>
+
             </h1>
 
             <p class="text-gray-100 text-lg mb-8 max-w-xl mx-auto bg-black/50 backdrop-blur-sm p-4 rounded-xl inline-block font-medium">
                 Do piseiro pesado ao sertanejo, o ritmo perfeito pra ligar o som no talo e reunir a galera.
             </p>
 
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <div class="flex justify-center">
+
                 <a
                     href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="bg-[#1DB954] hover:bg-[#1ed760] text-black font-black px-8 py-4 rounded-full transition flex items-center justify-center gap-2 shadow-lg"
+                    class="hero-spotify"
                 >
                     🎧 Ouvir no Spotify
                 </a>
+
             </div>
 
         </div>
+
     </header>
 
-    <!-- LANÇAMENTOS OFICIAIS -->
-    <section id="musicas" class="max-w-6xl mx-auto px-4 py-16 relative">
+    <!-- =====================================
+         LANÇAMENTOS OFICIAIS
+    ====================================== -->
 
-        <h2 class="text-3xl font-black text-center text-white mb-2 tracking-tight">
-            Lançamentos Oficiais
-        </h2>
+    <main>
 
-        <p class="text-center text-amber-500 text-sm mb-8 uppercase tracking-wider font-semibold">
-            🔥 BOTA ESSA PRA TOCAR PERTO DO AMIGO QUE FEZ O 'L' DE LASCADO
-        </p>
+        <section
+            id="musicas"
+            class="max-w-6xl mx-auto px-4 py-16"
+        >
 
-        <div class="relative group">
+            <h2 class="text-3xl font-black text-center text-white mb-2 tracking-tight">
+                Lançamentos Oficiais
+            </h2>
 
-            <!-- SETA ESQUERDA -->
-            <button
-                type="button"
-                aria-label="Ver músicas anteriores"
-                onclick="document.getElementById('carousel-albuns').scrollBy({left: -320, behavior: 'smooth'})"
-                class="hidden md:flex absolute -left-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer"
-            >
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path>
-                </svg>
-            </button>
+            <p class="text-center text-amber-500 text-sm mb-12 uppercase tracking-wider font-semibold">
+                🔥 BOTA ESSA PRA TOCAR PERTO DO AMIGO QUE FEZ O 'L' DE LASCADO
+            </p>
 
-            <!-- CARROSSEL DE MÚSICAS -->
-            <div
-                id="carousel-albuns"
-                class="custom-scrollbar flex overflow-x-auto snap-x snap-mandatory gap-6 pb-6 pt-2"
-            >
+            <!-- =====================================
+                 PRIMEIRA LINHA - MÚSICAS 1 A 3
+            ====================================== -->
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
 
                 <!-- MÚSICA 01 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
 
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="cade-cade.png" alt="Cadê, Cadê?" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="cade-cade.png"
+                            alt="Capa da música Cadê, Cadê?"
+                            class="music-cover"
+                            loading="lazy"
+                        >
                     </div>
 
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">Cadê, Cadê?</h3>
-                            <p class="text-gray-400 text-sm mb-4">
-                                Cadê a picanha, cadê a cerveja? A pergunta que não quer calar na boca do povo!
-                            </p>
-                        </div>
+                    <div class="music-info">
 
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
+                        <h3 class="music-title">
+                            Cadê, Cadê?
+                        </h3>
+
+                        <p class="music-description">
+                            Cadê a picanha, cadê a cerveja? A pergunta que não quer calar na boca do povo!
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Cadê, Cadê? no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
                         </a>
+
                     </div>
-                </div>
+
+                </article>
 
                 <!-- MÚSICA 02 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
 
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="da-tal-picanha-ninguem-viu-nem-a-cor.png" alt="Da Tal Picanha Ninguém Viu Nem a Cor" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="da-tal-picanha-ninguem-viu-nem-a-cor.png"
+                            alt="Capa da música Da Tal Picanha Ninguém Viu Nem a Cor"
+                            class="music-cover"
+                            loading="lazy"
+                        >
                     </div>
 
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                Da Tal Picanha Ninguém Viu Nem a Cor
-                            </h3>
+                    <div class="music-info">
 
-                            <p class="text-gray-400 text-sm mb-4">
-                                Cadê a carne da grelha? A promessa que sumiu virou o maior hit do churrasco!
-                            </p>
-                        </div>
+                        <h3 class="music-title">
+                            Da Tal Picanha Ninguém Viu Nem a Cor
+                        </h3>
 
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
+                        <p class="music-description">
+                            Cadê a carne da grelha? A promessa que sumiu virou o maior hit do churrasco!
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Da Tal Picanha Ninguém Viu Nem a Cor no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
                         </a>
+
                     </div>
-                </div>
+
+                </article>
 
                 <!-- MÚSICA 03 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
 
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="entao-para-nao-taxa.png" alt="Então Para, Não Taxa!" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="entao-para-nao-taxa.png"
+                            alt="Capa da música Então Para, Não Taxa!"
+                            class="music-cover"
+                            loading="lazy"
+                        >
                     </div>
 
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                Então Para, Não Taxa!
-                            </h3>
+                    <div class="music-info">
 
-                            <p class="text-gray-400 text-sm mb-4">
-                                Aquele protesto bem-humorado em ritmo de piseiro pra cantar junto no churrasco.
-                            </p>
-                        </div>
+                        <h3 class="music-title">
+                            Então Para, Não Taxa!
+                        </h3>
 
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
+                        <p class="music-description">
+                            Aquele protesto bem-humorado em ritmo de piseiro pra cantar junto no churrasco.
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Então Para, Não Taxa! no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
                         </a>
-                    </div>
-                </div>
 
-                <!-- MÚSICA 04 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
-
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="se-deu-mal-se-deu-mal.png" alt="Se Deu Mal, Se Deu Mal!" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                     </div>
 
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                Se Deu Mal, Se Deu Mal!
-                            </h3>
-
-                            <p class="text-gray-400 text-sm mb-4">
-                                Modão direto ao ponto sobre o arrependimento e a conta que chegou.
-                            </p>
-                        </div>
-
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
-                        </a>
-                    </div>
-                </div>
-
-                <!-- MÚSICA 05 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
-
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="fez-o-l-e-se-ferrou.png" alt="Fez o L e Se Ferrou" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                Fez o L e Se Ferrou
-                            </h3>
-
-                            <p class="text-gray-400 text-sm mb-4">
-                                Forró estourado pra dedicar pro colega que ainda tá tentando justificar.
-                            </p>
-                        </div>
-
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
-                        </a>
-                    </div>
-                </div>
-
-                <!-- MÚSICA 06 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
-
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="fez-o-l-e-de-lascado.png" alt="Fez o L de Lascado" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                Fez o L de Lascado
-                            </h3>
-
-                            <p class="text-gray-400 text-sm mb-4">
-                                Hit pra aumentar o volume e dar aquela risada com a turma.
-                            </p>
-                        </div>
-
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
-                        </a>
-                    </div>
-                </div>
-
-                <!-- MÚSICA 07 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
-
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="me-ferrei-me-ferrei.png" alt="Me Ferrei, Me Ferrei!" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                Me Ferrei, Me Ferrei!
-                            </h3>
-
-                            <p class="text-gray-400 text-sm mb-4">
-                                O desabafo ritmado do trabalhador que sentiu a pesada conta no final do mês.
-                            </p>
-                        </div>
-
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
-                        </a>
-                    </div>
-                </div>
-
-                <!-- MÚSICA 08 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
-
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="e-o-imposto-vem-que-vem.png" alt="E o Imposto Vem Que Vem" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                E o Imposto Vem Que Vem
-                            </h3>
-
-                            <p class="text-gray-400 text-sm mb-4">
-                                A taxa em cima de taxa gravada no ritmo contagiante do piseiro.
-                            </p>
-                        </div>
-
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
-                        </a>
-                    </div>
-                </div>
-
-                <!-- MÚSICA 09 -->
-                <div class="snap-center shrink-0 w-[85vw] sm:w-[320px] bg-[#121212] border border-zinc-800 rounded-2xl overflow-hidden hover:border-amber-500 transition group flex flex-col shadow-xl">
-
-                    <div class="aspect-square w-full overflow-hidden bg-zinc-900">
-                        <img src="so-sobrou-o-osso-pra-chupar.png" alt="Só Sobrou o Osso pra Chupar" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    </div>
-
-                    <div class="p-6 flex-1 flex flex-col justify-between">
-                        <div>
-                            <h3 class="text-xl font-bold text-white mb-2">
-                                Só Sobrou o Osso pra Chupar
-                            </h3>
-
-                            <p class="text-gray-400 text-sm mb-4">
-                                Quando o churrasco encolhe e o bolso chora, o modão entra em cena.
-                            </p>
-                        </div>
-
-                        <a href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           class="text-sm text-[#1DB954] font-black group-hover:underline inline-flex items-center gap-1">
-                            🎧 Ouvir no Spotify →
-                        </a>
-                    </div>
-                </div>
+                </article>
 
             </div>
 
-            <!-- SETA DIREITA -->
-            <button
-                type="button"
-                aria-label="Ver próximas músicas"
-                onclick="document.getElementById('carousel-albuns').scrollBy({left: 320, behavior: 'smooth'})"
-                class="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 bg-amber-500 hover:bg-amber-400 text-black font-black p-3 rounded-full shadow-2xl transition transform hover:scale-110 items-center justify-center cursor-pointer"
-            >
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M9 5l7 7-7-7"></path>
-                </svg>
-            </button>
+            <div class="music-row-divider"></div>
 
-        </div>
+            <!-- =====================================
+                 SEGUNDA LINHA - MÚSICAS 4 A 6
+            ====================================== -->
 
-        <!-- INDICADOR PARA CELULARES -->
-        <div class="flex md:hidden items-center justify-center gap-2 mt-4 bg-amber-500/10 border border-amber-500/30 py-2.5 px-4 rounded-xl text-amber-500 font-bold text-xs tracking-wider uppercase animate-pulse">
-            <span>👈</span>
-            <span>DESLIZE PARA OS LADOS PARA VER MAIS LANÇAMENTOS</span>
-            <span>👉</span>
-        </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
 
-    </section>
+                <!-- MÚSICA 04 -->
 
-    <!-- RODAPÉ -->
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="se-deu-mal-se-deu-mal.png"
+                            alt="Capa da música Se Deu Mal, Se Deu Mal!"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="music-info">
+
+                        <h3 class="music-title">
+                            Se Deu Mal, Se Deu Mal!
+                        </h3>
+
+                        <p class="music-description">
+                            Modão direto ao ponto sobre o arrependimento e a conta que chegou.
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Se Deu Mal, Se Deu Mal! no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- MÚSICA 05 -->
+
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="fez-o-l-e-se-ferrou.png"
+                            alt="Capa da música Fez o L e Se Ferrou"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="music-info">
+
+                        <h3 class="music-title">
+                            Fez o L e Se Ferrou
+                        </h3>
+
+                        <p class="music-description">
+                            Forró estourado pra dedicar pro colega que ainda tá tentando justificar.
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Fez o L e Se Ferrou no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- MÚSICA 06 -->
+
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="fez-o-l-e-de-lascado.png"
+                            alt="Capa da música Fez o L de Lascado"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="music-info">
+
+                        <h3 class="music-title">
+                            Fez o L de Lascado
+                        </h3>
+
+                        <p class="music-description">
+                            Hit pra aumentar o volume e dar aquela risada com a turma.
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Fez o L de Lascado no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="music-row-divider"></div>
+
+            <!-- =====================================
+                 TERCEIRA LINHA - MÚSICAS 7 A 9
+            ====================================== -->
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+
+                <!-- MÚSICA 07 -->
+
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="me-ferrei-me-ferrei.png"
+                            alt="Capa da música Me Ferrei, Me Ferrei!"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="music-info">
+
+                        <h3 class="music-title">
+                            Me Ferrei, Me Ferrei!
+                        </h3>
+
+                        <p class="music-description">
+                            O desabafo ritmado do trabalhador que sentiu a pesada conta no final do mês.
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Me Ferrei, Me Ferrei! no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- MÚSICA 08 -->
+
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="e-o-imposto-vem-que-vem.png"
+                            alt="Capa da música E o Imposto Vem Que Vem"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="music-info">
+
+                        <h3 class="music-title">
+                            E o Imposto Vem Que Vem
+                        </h3>
+
+                        <p class="music-description">
+                            A taxa em cima de taxa gravada no ritmo contagiante do piseiro.
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir E o Imposto Vem Que Vem no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- MÚSICA 09 -->
+
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="so-sobrou-o-osso-pra-chupar.png"
+                            alt="Capa da música Só Sobrou o Osso pra Chupar"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="music-info">
+
+                        <h3 class="music-title">
+                            Só Sobrou o Osso pra Chupar
+                        </h3>
+
+                        <p class="music-description">
+                            Quando o churrasco encolhe e o bolso chora, o modão entra em cena.
+                        </p>
+
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Só Sobrou o Osso pra Chupar no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
+
     <footer class="border-t border-zinc-800 bg-[#121212] py-8 text-center text-xs text-gray-500">
-        <p>© Rita Cabrita. Todos os direitos reservados.</p>
+
+        <p>
+            © Rita Cabrita. Todos os direitos reservados.
+        </p>
+
     </footer>
 
 </body>

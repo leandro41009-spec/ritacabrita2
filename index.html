@@ -1,1207 +1,737 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Rita Cabrita | Site Oficial — Sertanejo Romântico</title>
-
-<meta name="description" content="Conheça Rita Cabrita. Ouça Volta Pra Mim, Meu Amor, Momentos de Nós Dois e acompanhe os lançamentos oficiais da cantora sertaneja.">
-
-<meta name="theme-color" content="#090709">
-
-<meta property="og:title" content="Rita Cabrita | Site Oficial">
-<meta property="og:description" content="Sertanejo que fala ao coração. Conheça as músicas de Rita Cabrita.">
-<meta property="og:image" content="https://ritacabrita.com/banner.webp">
-<meta property="og:url" content="https://ritacabrita.com/">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-
-<link rel="canonical" href="https://ritacabrita.com/">
-
-<link rel="icon" href="logo.webp" type="image/webp">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&display=swap" rel="stylesheet">
-
-<style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-:root{
---gold:#e4b75b;
---lightgold:#ffdf99;
---dark:#080709;
---green:#1ed760;
-}
-
-html{
-scroll-behavior:smooth;
-scroll-padding-top:105px;
-}
-
-body{
-background:var(--dark);
-color:#fff;
-font-family:'Montserrat',Arial,sans-serif;
-overflow-x:hidden;
-}
-
-a{
-text-decoration:none;
-color:inherit;
-}
-
-img{
-max-width:100%;
-display:block;
-}
-
-.container{
-max-width:1200px;
-margin:auto;
-padding:0 30px;
-}
-
-/* CABEÇALHO */
-
-header{
-position:sticky;
-top:0;
-z-index:100;
-background:rgba(0,0,0,.96);
-backdrop-filter:blur(18px);
-border-bottom:1px solid #d7aa4930;
-}
-
-.navbar{
-max-width:1350px;
-margin:auto;
-padding:8px 5%;
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-
-.logo{
-width:83px;
-height:auto;
-}
-
-.menu{
-display:flex;
-align-items:center;
-gap:35px;
-}
-
-.menu a{
-font-size:14px;
-font-weight:600;
-transition:.3s;
-}
-
-.menu a:hover{
-color:var(--gold);
-}
-
-.menu .spotify-link{
-color:#32e979;
-}
-
-/* BANNER PRINCIPAL */
-
-.hero{
-position:relative;
-width:100%;
-min-height:650px;
-height:min(85vh,900px);
-display:flex;
-align-items:flex-end;
-overflow:hidden;
-background:#100615;
-}
-
-.hero-photo{
-position:absolute;
-inset:0;
-width:100%;
-height:100%;
-object-fit:cover;
-object-position:center;
-}
-
-.hero::after{
-content:"";
-position:absolute;
-inset:0;
-background:
-linear-gradient(
-180deg,
-rgba(0,0,0,.05) 0%,
-transparent 45%,
-rgba(4,2,6,.22) 65%,
-#080709 100%
-);
-pointer-events:none;
-}
-
-.hero-content{
-position:relative;
-z-index:2;
-width:56%;
-text-align:center;
-padding:25px 25px 65px;
-}
-
-.hero h1{
-font-family:'Playfair Display',Georgia,serif;
-font-size:clamp(27px,3.1vw,48px);
-font-weight:600;
-font-style:italic;
-line-height:1.25;
-color:#fff3df;
-margin-bottom:26px;
-text-shadow:0 3px 14px #000;
-}
-
-.hero h1 span{
-color:var(--lightgold);
-}
-
-.hero-actions{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:20px;
-flex-wrap:wrap;
-}
-
-/* BOTÕES 3D */
-
-.btn{
-display:inline-flex;
-align-items:center;
-justify-content:center;
-gap:10px;
-position:relative;
-border-radius:60px;
-padding:18px 32px;
-font-family:'Montserrat',sans-serif;
-font-weight:800;
-font-size:15px;
-cursor:pointer;
-transition:transform .25s ease;
-border:1px solid #ffffff65;
-animation:pulse 2.5s ease-in-out infinite;
-}
-
-.btn-green{
-background:linear-gradient(
-180deg,
-#87ffb3 0%,
-#29eb71 38%,
-#16cd59 73%,
-#0ab546 100%
-);
-color:#031a0c;
---depth:#087b32;
---glow:#1ed76085;
-}
-
-.btn-gold{
-background:linear-gradient(
-180deg,
-#fff0b9,
-#eac066 45%,
-#c48d2d
-);
-color:#271801;
---depth:#80520d;
---glow:#e4b75b65;
-}
-
-.btn svg{
-width:24px;
-height:24px;
-flex-shrink:0;
-}
-
-@keyframes pulse{
-
-0%,100%{
-box-shadow:
-0 7px 0 var(--depth),
-0 14px 25px #0009,
-0 0 12px var(--glow),
-inset 0 2px 4px #ffffff80;
-}
-
-50%{
-box-shadow:
-0 7px 0 var(--depth),
-0 16px 30px #000b,
-0 0 32px var(--glow),
-0 0 48px var(--glow),
-inset 0 2px 4px #ffffff90;
-}
-
-}
-
-.btn:hover{
-transform:translateY(-4px) scale(1.04);
-filter:brightness(1.1);
-}
-
-.btn:active{
-transform:translateY(5px);
-animation:none;
-box-shadow:0 2px 0 var(--depth);
-}
-
-/* LANÇAMENTOS */
-
-.releases{
-padding:90px 0 110px;
-background:
-radial-gradient(
-ellipse at top,
-#32113555,
-transparent 55%
-),
-#080709;
-}
-
-.section-heading{
-text-align:center;
-margin-bottom:55px;
-}
-
-.eyebrow{
-font-size:12px;
-font-weight:700;
-letter-spacing:5px;
-text-transform:uppercase;
-color:var(--gold);
-line-height:1.8;
-}
-
-.section-heading h2{
-font-family:'Playfair Display',Georgia,serif;
-font-size:clamp(38px,5vw,65px);
-font-weight:700;
-line-height:1.15;
-margin:12px 0 20px;
-}
-
-.gold{
-color:var(--gold);
-}
-
-.section-heading p{
-max-width:600px;
-margin:auto;
-color:#c4bdc6;
-font-size:16px;
-line-height:1.8;
-}
-
-.divider{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:15px;
-margin:25px auto;
-color:var(--gold);
-font-size:22px;
-}
-
-.divider::before,
-.divider::after{
-content:"";
-height:1px;
-width:85px;
-background:linear-gradient(
-90deg,
-transparent,
-#dfb452,
-transparent
-);
-}
-
-/* CARDS DAS MÚSICAS */
-
-.music-grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:42px;
-max-width:1000px;
-margin:auto;
-}
-
-.music-card{
-position:relative;
-overflow:hidden;
-border-radius:24px;
-background:linear-gradient(
-145deg,
-#1b1419,
-#100d12
-);
-border:1px solid #e4b75b38;
-text-align:center;
-box-shadow:0 18px 45px #0008;
-transition:.35s ease;
-min-width:0;
-}
-
-.music-card:hover{
-transform:translateY(-8px);
-border-color:#e4b75baa;
-box-shadow:
-0 20px 50px #000b,
-0 0 35px #e4b75b20;
-}
-
-.cover{
-display:block;
-position:relative;
-overflow:hidden;
-aspect-ratio:1;
-}
-
-.cover img{
-width:100%;
-height:100%;
-object-fit:cover;
-transition:transform .6s ease;
-}
-
-.music-card:hover .cover img{
-transform:scale(1.045);
-}
-
-.card-body{
-padding:28px 24px 38px;
-}
-
-.card-body h3{
-font-family:'Playfair Display',Georgia,serif;
-font-size:clamp(24px,2.4vw,31px);
-font-weight:700;
-line-height:1.25;
-margin-bottom:12px;
-}
-
-.artist-name{
-color:var(--gold);
-font-size:11px;
-font-weight:700;
-letter-spacing:3px;
-text-transform:uppercase;
-margin-bottom:25px;
-}
-
-.player{
-width:100%;
-height:80px;
-border:0;
-display:block;
-border-radius:12px;
-margin-bottom:28px;
-background:#181818;
-}
-
-.music-card:nth-child(2) .btn{
-animation-delay:.8s;
-}
-
-/* SOBRE RITA CABRITA */
-
-.about{
-padding:105px 0;
-background:
-radial-gradient(
-ellipse at right,
-#45203145,
-transparent 65%
-),
-#0e0a0e;
-border-top:1px solid #e4b75b18;
-border-bottom:1px solid #e4b75b18;
-}
-
-.about-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-align-items:center;
-gap:75px;
-}
-
-.about-image{
-position:relative;
-padding:10px;
-border:1px solid #d8a84b65;
-border-radius:25px;
-}
-
-.about-image img{
-width:100%;
-border-radius:18px;
-box-shadow:0 20px 50px #0009;
-}
-
-.about-text h2{
-font-family:'Playfair Display',Georgia,serif;
-font-size:clamp(40px,5vw,65px);
-margin:14px 0 25px;
-line-height:1.1;
-}
-
-.about-text p{
-color:#cfc7cf;
-font-size:17px;
-line-height:1.95;
-margin-bottom:22px;
-}
-
-.about-text .quote{
-font-family:'Playfair Display',Georgia,serif;
-font-size:27px;
-font-style:italic;
-color:var(--lightgold);
-line-height:1.5;
-margin:28px 0 36px;
-}
-
-/* SEGUIR NO SPOTIFY */
-
-.follow{
-text-align:center;
-padding:105px 25px;
-background:
-radial-gradient(
-ellipse at center,
-#45134855,
-transparent 70%
-),
-#080709;
-}
-
-.follow h2{
-font-family:'Playfair Display',Georgia,serif;
-font-size:clamp(36px,5vw,58px);
-line-height:1.2;
-margin:15px 0 20px;
-}
-
-.follow p{
-color:#c9c2cd;
-font-size:17px;
-line-height:1.8;
-max-width:580px;
-margin:0 auto 35px;
-}
-
-/* RODAPÉ */
-
-footer{
-background:#000;
-padding:50px 20px;
-text-align:center;
-border-top:1px solid #d3a64d30;
-}
-
-.footer-logo{
-width:135px;
-margin:0 auto 28px;
-}
-
-.footer-links{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:25px;
-font-size:13px;
-font-weight:600;
-color:#d9b971;
-margin-bottom:28px;
-}
-
-.footer-links a:hover{
-color:white;
-}
-
-footer p{
-font-size:12px;
-color:#a098a0;
-line-height:1.8;
-}
-
-a:focus-visible{
-outline:3px solid #ffdf99;
-outline-offset:6px;
-}
-
-/* TABLET */
-
-@media(max-width:1000px){
-
-.hero{
-height:65vw;
-min-height:530px;
-}
-
-.hero-content{
-width:60%;
-padding-bottom:45px;
-}
-
-.hero h1{
-font-size:30px;
-}
-
-.hero-actions{
-gap:16px;
-}
-
-.btn{
-font-size:13px;
-padding:16px 22px;
-}
-
-.music-grid{
-gap:25px;
-}
-
-.about-grid{
-gap:40px;
-}
-
-.about-text p{
-font-size:15px;
-}
-
-}
-
-/* CELULAR */
-
-@media(max-width:700px){
-
-html{
-scroll-padding-top:86px;
-}
-
-.container{
-padding:0 18px;
-}
-
-.navbar{
-padding:8px 4%;
-}
-
-.logo{
-width:65px;
-}
-
-.menu{
-gap:17px;
-}
-
-.menu a{
-font-size:12px;
-}
-
-.menu .spotify-link{
-display:none;
-}
-
-.hero{
-height:auto;
-min-height:0;
-display:block;
-background:#080709;
-}
-
-.hero-photo{
-position:relative;
-width:100%;
-height:auto;
-object-fit:contain;
-}
-
-.hero::after{
-display:none;
-}
-
-.hero-content{
-width:100%;
-padding:30px 18px 50px;
-background:linear-gradient(
-180deg,
-#180b1e,
-#080709
-);
-}
-
-.hero h1{
-font-size:32px;
-line-height:1.3;
-margin-bottom:30px;
-}
-
-.hero-actions{
-flex-direction:column;
-gap:24px;
-}
-
-.hero-actions .btn{
-width:min(285px,95%);
-}
-
-.btn{
-font-size:14px;
-padding:17px 26px;
-}
-
-.releases{
-padding:45px 0 75px;
-}
-
-.section-heading{
-margin-bottom:35px;
-}
-
-.section-heading h2{
-font-size:38px;
-}
-
-.section-heading p{
-font-size:14px;
-}
-
-.eyebrow{
-font-size:10px;
-letter-spacing:3px;
-}
-
-.music-grid{
-grid-template-columns:1fr;
-gap:35px;
-}
-
-.music-card{
-max-width:460px;
-width:100%;
-margin:auto;
-}
-
-.card-body{
-padding:25px 15px 35px;
-}
-
-.card-body h3{
-font-size:26px;
-}
-
-.about{
-padding:70px 0;
-}
-
-.about-grid{
-grid-template-columns:1fr;
-gap:40px;
-text-align:center;
-}
-
-.about-image{
-max-width:450px;
-margin:auto;
-}
-
-.about-text h2{
-font-size:44px;
-}
-
-.about-text p{
-font-size:16px;
-line-height:1.85;
-}
-
-.about-text .quote{
-font-size:24px;
-}
-
-.follow{
-padding:75px 20px;
-}
-
-.follow p{
-font-size:15px;
-}
-
-.footer-logo{
-width:115px;
-}
-
-}
-
-@media(prefers-reduced-motion:reduce){
-
-*{
-animation:none !important;
-transition:none !important;
-scroll-behavior:auto !important;
-}
-
-.btn{
-box-shadow:
-0 7px 0 var(--depth),
-0 10px 25px var(--glow);
-}
-
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rita Cabrita | A Trilha Sonora do Seu Churrasco</title>
+    <meta name="description" content="Ouça os lançamentos oficiais da Rita Cabrita. Sertanejo, forró, piseiro e muito humor para animar seu churrasco.">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #0d0d0d;
+        }
+
+        /* CARDS DE MÚSICAS */
+
+        .music-card {
+            background: linear-gradient(160deg, #191919 0%, #111111 75%);
+            border: 1px solid #303030;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition:
+                transform 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .music-card:hover {
+            transform: translateY(-6px);
+            border-color: #f59e0b;
+            box-shadow: 0 12px 35px rgba(245, 158, 11, 0.10);
+        }
+
+        .music-cover {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .music-card:hover .music-cover {
+            transform: scale(1.04);
+        }
+
+        .music-cover-wrapper {
+            overflow: hidden;
+            background: #171717;
+        }
+
+        .music-info {
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .music-title {
+            color: #ffffff;
+            font-size: 1.18rem;
+            line-height: 1.4;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .music-description {
+            color: #a1a1aa;
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            flex-grow: 1;
+        }
+
+        /* BOTÃO SPOTIFY 3D */
+
+        .spotify-3d {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            width: 100%;
+            min-height: 51px;
+            padding: 13px 16px;
+
+            background: linear-gradient(
+                180deg,
+                #35f783 0%,
+                #1ed760 42%,
+                #0baf43 100%
+            );
+
+            border: 1px solid #48ff91;
+            border-bottom: 5px solid #08772f;
+            border-radius: 12px;
+
+            color: #06250f;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 900;
+            letter-spacing: 0.2px;
+
+            box-shadow:
+                0 6px 0 #064c22,
+                0 9px 20px rgba(29, 185, 84, 0.25),
+                inset 0 2px 2px rgba(255, 255, 255, 0.55);
+
+            animation: spotifyPulse 2.4s ease-in-out infinite;
+
+            transition:
+                background 0.2s ease,
+                transform 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .spotify-3d:hover {
+            background: linear-gradient(
+                180deg,
+                #65ffab 0%,
+                #2cf47b 50%,
+                #12be50 100%
+            );
+
+            transform: translateY(-2px);
+
+            box-shadow:
+                0 8px 0 #064c22,
+                0 13px 30px rgba(29, 185, 84, 0.45),
+                inset 0 2px 3px rgba(255, 255, 255, 0.6);
+        }
+
+        .spotify-3d:active {
+            transform: translateY(5px);
+            border-bottom-width: 2px;
+
+            box-shadow:
+                0 1px 0 #064c22,
+                0 3px 10px rgba(29, 185, 84, 0.2);
+        }
+
+        .spotify-3d:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        @keyframes spotifyPulse {
+            0%, 100% {
+                box-shadow:
+                    0 6px 0 #064c22,
+                    0 9px 20px rgba(29, 185, 84, 0.20),
+                    0 0 0 0 rgba(29, 185, 84, 0.28),
+                    inset 0 2px 2px rgba(255, 255, 255, 0.55);
+            }
+
+            50% {
+                box-shadow:
+                    0 6px 0 #064c22,
+                    0 11px 25px rgba(29, 185, 84, 0.38),
+                    0 0 0 7px rgba(29, 185, 84, 0),
+                    inset 0 2px 2px rgba(255, 255, 255, 0.55);
+            }
+        }
+
+        /* BOTÃO PRINCIPAL */
+
+        .hero-spotify {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+
+            padding: 16px 34px;
+
+            background: linear-gradient(
+                180deg,
+                #35f783,
+                #1db954
+            );
+
+            color: #08250f;
+            font-weight: 900;
+            border-radius: 50px;
+            border-bottom: 5px solid #08772f;
+
+            box-shadow:
+                0 6px 0 #064c22,
+                0 10px 25px rgba(29, 185, 84, 0.3);
+
+            animation: spotifyPulse 2.4s ease-in-out infinite;
+            transition: transform 0.2s ease;
+        }
+
+        .hero-spotify:hover {
+            transform: translateY(-3px);
+        }
+
+        .hero-spotify:active {
+            transform: translateY(4px);
+        }
+
+        .hero-spotify:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 4px;
+        }
+
+        /* SEPARADOR ENTRE AS LINHAS */
+
+        .music-row-divider {
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(245, 158, 11, 0.35),
+                transparent
+            );
+            margin: 36px 0;
+        }
+
+        @media (max-width: 767px) {
+            .music-row-divider {
+                margin: 26px 0;
+            }
+
+            .music-info {
+                padding: 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .spotify-3d,
+            .hero-spotify {
+                animation: none;
+            }
+
+            .music-card,
+            .music-cover,
+            .spotify-3d,
+            .hero-spotify {
+                transition: none;
+            }
+        }
+    </style>
 </head>
 
-<body id="inicio">
+<body class="text-gray-200 font-sans selection:bg-amber-500 selection:text-black">
 
-<!-- ÍCONE SPOTIFY -->
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
 
-<svg xmlns="http://www.w3.org/2000/svg"
-width="0" height="0"
-style="position:absolute"
-aria-hidden="true">
+    <nav class="border-b border-zinc-800 bg-[#121212]/95 backdrop-blur sticky top-0 z-50">
 
-<symbol id="spotify" viewBox="0 0 24 24">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
 
-<circle cx="12" cy="12" r="12"
-fill="currentColor"/>
+            <a href="#inicio" aria-label="Voltar ao início">
+                <img
+                    src="logoritacabrita.png"
+                    alt="Logo Rita Cabrita"
+                    class="h-14 w-auto object-contain"
+                >
+            </a>
 
-<g fill="none"
-stroke="#25e86b"
-stroke-linecap="round">
+            <div class="flex gap-6 text-sm font-medium">
+                <a href="#inicio" class="hover:text-amber-500 transition">
+                    Início
+                </a>
 
-<path d="M5 8 Q12 6 19 9"
-stroke-width="2.2"/>
+                <a href="#musicas" class="hover:text-amber-500 transition">
+                    Músicas
+                </a>
+            </div>
 
-<path d="M6 12 Q12 10 18 13"
-stroke-width="1.9"/>
+        </div>
+    </nav>
 
-<path d="M7 16 Q12 14.5 17 17"
-stroke-width="1.6"/>
+    <!-- =====================================
+         BANNER PRINCIPAL
+    ====================================== -->
 
-</g>
+    <header
+        id="inicio"
+        class="relative py-28 text-center px-4 overflow-hidden bg-cover bg-center bg-no-repeat"
+        style="background-image: linear-gradient(to bottom, rgba(13,13,13,0.55), #0d0d0d), url('ritalayout.jpg');"
+    >
 
-</symbol>
+        <div class="max-w-3xl mx-auto relative z-10 my-8">
 
-</svg>
+            <p class="text-amber-500 uppercase tracking-widest text-xs font-bold mb-3">
+                SERTANEJO, FORRÓ & VERDADE
+            </p>
 
-<!-- CABEÇALHO -->
+            <h1 class="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight">
 
-<header>
+                Rita Cabrita
 
-<div class="navbar">
+                <br>
 
-<a href="#inicio">
+                <span class="text-amber-500">
+                    A Trilha Sonora do Seu Churrasco
+                </span>
 
-<img
-src="logo.webp"
-alt="Rita Cabrita"
-class="logo">
+            </h1>
 
-</a>
+            <p class="text-gray-100 text-lg mb-8 max-w-xl mx-auto bg-black/50 backdrop-blur-sm p-4 rounded-xl inline-block font-medium">
+                Do piseiro pesado ao sertanejo, o ritmo perfeito pra ligar o som no talo e reunir a galera.
+            </p>
 
-<nav class="menu">
+            <div class="flex justify-center">
 
-<a href="#inicio">Início</a>
+                <a
+                    href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hero-spotify"
+                >
+                    🎧 Ouvir no Spotify
+                </a>
 
-<a href="#musicas">Músicas</a>
+            </div>
 
-<a href="#sobre">Sobre</a>
+        </div>
 
-<a class="spotify-link"
-href="https://open.spotify.com/artist/31kKDDhL8mE6h644z6Kdab"
-target="_blank"
-rel="noopener noreferrer">
+    </header>
 
-Spotify
+    <!-- =====================================
+         LANÇAMENTOS OFICIAIS
+    ====================================== -->
 
-</a>
+    <main>
 
-</nav>
+        <section
+            id="musicas"
+            class="max-w-6xl mx-auto px-4 py-16"
+        >
 
-</div>
+            <h2 class="text-3xl font-black text-center text-white mb-2 tracking-tight">
+                Lançamentos Oficiais
+            </h2>
 
-</header>
+            <p class="text-center text-amber-500 text-sm mb-12 uppercase tracking-wider font-semibold">
+                🔥 BOTA ESSA PRA TOCAR PERTO DO AMIGO QUE FEZ O 'L' DE LASCADO
+            </p>
 
-<main>
+            <!-- =====================================
+                 PRIMEIRA LINHA - MÚSICAS 1 A 3
+            ====================================== -->
 
-<!-- BANNER PRINCIPAL -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
 
-<section class="hero">
+                <!-- MÚSICA 01 -->
+
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="cade-cade.png"
+                            alt="Capa da música Cadê, Cadê?"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
+
+                    <div class="music-info">
 
-<img
-src="banner.webp"
-alt="Rita Cabrita cantando no palco"
-class="hero-photo"
-fetchpriority="high">
+                        <h3 class="music-title">
+                            Cadê, Cadê?
+                        </h3>
 
-<div class="hero-content">
+                        <p class="music-description">
+                            Cadê a picanha, cadê a cerveja? A pergunta que não quer calar na boca do povo!
+                        </p>
 
-<h1>
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Cadê, Cadê? no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-Sertanejo que fala
-<span>ao coração.</span>
+                    </div>
 
-</h1>
+                </article>
 
-<div class="hero-actions">
+                <!-- MÚSICA 02 -->
 
-<a class="btn btn-green"
-href="https://open.spotify.com/artist/31kKDDhL8mE6h644z6Kdab"
-target="_blank"
-rel="noopener noreferrer">
+                <article class="music-card">
 
-<svg aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="da-tal-picanha-ninguem-viu-nem-a-cor.png"
+                            alt="Capa da música Da Tal Picanha Ninguém Viu Nem a Cor"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-Ouvir no Spotify
+                    <div class="music-info">
 
-</a>
+                        <h3 class="music-title">
+                            Da Tal Picanha Ninguém Viu Nem a Cor
+                        </h3>
 
-<a class="btn btn-gold"
-href="#musicas">
+                        <p class="music-description">
+                            Cadê a carne da grelha? A promessa que sumiu virou o maior hit do churrasco!
+                        </p>
 
-Conheça as músicas ↓
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Da Tal Picanha Ninguém Viu Nem a Cor no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-</a>
+                    </div>
 
-</div>
+                </article>
 
-</div>
+                <!-- MÚSICA 03 -->
 
-</section>
+                <article class="music-card">
 
-<!-- LANÇAMENTOS -->
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="entao-para-nao-taxa.png"
+                            alt="Capa da música Então Para, Não Taxa!"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-<section class="releases" id="musicas">
+                    <div class="music-info">
+
+                        <h3 class="music-title">
+                            Então Para, Não Taxa!
+                        </h3>
+
+                        <p class="music-description">
+                            Aquele protesto bem-humorado em ritmo de piseiro pra cantar junto no churrasco.
+                        </p>
 
-<div class="container">
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Então Para, Não Taxa! no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-<div class="section-heading">
+                    </div>
 
-<div class="eyebrow">
+                </article>
 
-RITA CABRITA • MÚSICAS AUTORAIS
+            </div>
 
-</div>
+            <div class="music-row-divider"></div>
 
-<h2>
+            <!-- =====================================
+                 SEGUNDA LINHA - MÚSICAS 4 A 6
+            ====================================== -->
 
-Lançamentos
-<span class="gold">Oficiais</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
 
-</h2>
+                <!-- MÚSICA 04 -->
 
-<div class="divider">✦</div>
+                <article class="music-card">
+
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="se-deu-mal-se-deu-mal.png"
+                            alt="Capa da música Se Deu Mal, Se Deu Mal!"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-<p>
+                    <div class="music-info">
 
-Histórias de amor, saudade e reencontros
-em forma de música.
+                        <h3 class="music-title">
+                            Se Deu Mal, Se Deu Mal!
+                        </h3>
 
-</p>
+                        <p class="music-description">
+                            Modão direto ao ponto sobre o arrependimento e a conta que chegou.
+                        </p>
 
-</div>
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Se Deu Mal, Se Deu Mal! no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-<div class="music-grid">
+                    </div>
 
-<!-- MÚSICA 01 -->
+                </article>
 
-<article class="music-card">
+                <!-- MÚSICA 05 -->
 
-<a class="cover"
-href="https://open.spotify.com/album/19U8U4nYz8Sm0WQ9LZzPHi"
-target="_blank"
-rel="noopener noreferrer">
+                <article class="music-card">
 
-<img
-src="voltapramim.webp"
-alt="Volta Pra Mim, Meu Amor — Rita Cabrita"
-loading="lazy">
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="fez-o-l-e-se-ferrou.png"
+                            alt="Capa da música Fez o L e Se Ferrou"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-</a>
+                    <div class="music-info">
 
-<div class="card-body">
+                        <h3 class="music-title">
+                            Fez o L e Se Ferrou
+                        </h3>
 
-<h3>Volta Pra Mim, Meu Amor</h3>
+                        <p class="music-description">
+                            Forró estourado pra dedicar pro colega que ainda tá tentando justificar.
+                        </p>
 
-<div class="artist-name">
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Fez o L e Se Ferrou no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-Rita Cabrita • Single
+                    </div>
 
-</div>
+                </article>
 
-<iframe
-class="player"
-title="Ouvir Volta Pra Mim, Meu Amor"
-src="https://open.spotify.com/embed/album/19U8U4nYz8Sm0WQ9LZzPHi?utm_source=generator&theme=0"
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-loading="lazy">
-</iframe>
+                <!-- MÚSICA 06 -->
 
-<a class="btn btn-green"
-href="https://open.spotify.com/album/19U8U4nYz8Sm0WQ9LZzPHi"
-target="_blank"
-rel="noopener noreferrer">
+                <article class="music-card">
 
-<svg aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="fez-o-l-e-de-lascado.png"
+                            alt="Capa da música Fez o L de Lascado"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-Ouvir no Spotify
+                    <div class="music-info">
 
-</a>
+                        <h3 class="music-title">
+                            Fez o L de Lascado
+                        </h3>
 
-</div>
+                        <p class="music-description">
+                            Hit pra aumentar o volume e dar aquela risada com a turma.
+                        </p>
 
-</article>
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Fez o L de Lascado no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-<!-- MÚSICA 02 -->
+                    </div>
 
-<article class="music-card">
+                </article>
 
-<a class="cover"
-href="https://open.spotify.com/album/6srO0Q5wWOu1w2kuOAbIQE"
-target="_blank"
-rel="noopener noreferrer">
+            </div>
 
-<img
-src="momentosdenosdois.webp"
-alt="Momentos de Nós Dois — Rita Cabrita"
-loading="lazy">
+            <div class="music-row-divider"></div>
 
-</a>
+            <!-- =====================================
+                 TERCEIRA LINHA - MÚSICAS 7 A 9
+            ====================================== -->
 
-<div class="card-body">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
 
-<h3>Momentos de Nós Dois</h3>
+                <!-- MÚSICA 07 -->
 
-<div class="artist-name">
+                <article class="music-card">
 
-Rita Cabrita • Single
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="me-ferrei-me-ferrei.png"
+                            alt="Capa da música Me Ferrei, Me Ferrei!"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-</div>
+                    <div class="music-info">
 
-<iframe
-class="player"
-title="Ouvir Momentos de Nós Dois"
-src="https://open.spotify.com/embed/album/6srO0Q5wWOu1w2kuOAbIQE?utm_source=generator&theme=0"
-allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-loading="lazy">
-</iframe>
+                        <h3 class="music-title">
+                            Me Ferrei, Me Ferrei!
+                        </h3>
 
-<a class="btn btn-green"
-href="https://open.spotify.com/album/6srO0Q5wWOu1w2kuOAbIQE"
-target="_blank"
-rel="noopener noreferrer">
+                        <p class="music-description">
+                            O desabafo ritmado do trabalhador que sentiu a pesada conta no final do mês.
+                        </p>
 
-<svg aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Me Ferrei, Me Ferrei! no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-Ouvir no Spotify
+                    </div>
 
-</a>
+                </article>
 
-</div>
+                <!-- MÚSICA 08 -->
 
-</article>
+                <article class="music-card">
 
-<!-- NOVAS MÚSICAS PODEM SER INSERIDAS AQUI -->
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="e-o-imposto-vem-que-vem.png"
+                            alt="Capa da música E o Imposto Vem Que Vem"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-</div>
+                    <div class="music-info">
 
-</div>
+                        <h3 class="music-title">
+                            E o Imposto Vem Que Vem
+                        </h3>
 
-</section>
+                        <p class="music-description">
+                            A taxa em cima de taxa gravada no ritmo contagiante do piseiro.
+                        </p>
 
-<!-- SOBRE RITA CABRITA -->
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir E o Imposto Vem Que Vem no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-<section class="about" id="sobre">
+                    </div>
 
-<div class="container">
+                </article>
 
-<div class="about-grid">
+                <!-- MÚSICA 09 -->
 
-<div class="about-image">
+                <article class="music-card">
 
-<img
-src="rita.webp"
-alt="Rita Cabrita com violão e chapéu sertanejo"
-loading="lazy">
+                    <div class="music-cover-wrapper">
+                        <img
+                            src="so-sobrou-o-osso-pra-chupar.png"
+                            alt="Capa da música Só Sobrou o Osso pra Chupar"
+                            class="music-cover"
+                            loading="lazy"
+                        >
+                    </div>
 
-</div>
+                    <div class="music-info">
 
-<div class="about-text">
+                        <h3 class="music-title">
+                            Só Sobrou o Osso pra Chupar
+                        </h3>
 
-<div class="eyebrow">
+                        <p class="music-description">
+                            Quando o churrasco encolhe e o bolso chora, o modão entra em cena.
+                        </p>
 
-CONHEÇA A CANTORA
+                        <a
+                            href="https://open.spotify.com/playlist/4ZIFNgVEIhRj6HORa77v4G?si=XQ7OZKScSky497mVBQHyDg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="spotify-3d"
+                            aria-label="Ouvir Só Sobrou o Osso pra Chupar no Spotify"
+                        >
+                            🎧 Ouvir no Spotify
+                        </a>
 
-</div>
+                    </div>
 
-<h2>
+                </article>
 
-Rita <span class="gold">Cabrita</span>
+            </div>
 
-</h2>
+        </section>
 
-<p>
+    </main>
 
-Tem saudade que aperta quando toca uma música.
-Tem lembrança que volta no primeiro acorde
-de um violão.
+    <!-- =====================================
+         RODAPÉ
+    ====================================== -->
 
-</p>
+    <footer class="border-t border-zinc-800 bg-[#121212] py-8 text-center text-xs text-gray-500">
 
-<p>
+        <p>
+            © Rita Cabrita. Todos os direitos reservados.
+        </p>
 
-É nesse encontro entre amor e saudade que
-Rita Cabrita apresenta seu sertanejo romântico,
-com músicas autorais que falam de paixões,
-despedidas e da vontade de viver tudo outra vez.
-
-</p>
-
-<p>
-
-Cada canção é um convite para lembrar de alguém,
-cantar junto e deixar o coração falar.
-
-</p>
-
-<div class="quote">
-
-Para quem já amou, ainda ama ou nunca
-deixou de sentir.
-
-</div>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/artist/31kKDDhL8mE6h644z6Kdab"
-target="_blank"
-rel="noopener noreferrer">
-
-<svg aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Seguir no Spotify
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- CHAMADA FINAL -->
-
-<section class="follow">
-
-<div class="eyebrow">
-
-ACOMPANHE OS LANÇAMENTOS
-
-</div>
-
-<h2>
-
-Leve a Rita
-<span class="gold">com você.</span>
-
-</h2>
-
-<div class="divider">✦</div>
-
-<p>
-
-Siga Rita Cabrita no Spotify, salve suas músicas
-favoritas e acompanhe os próximos lançamentos.
-
-</p>
-
-<a class="btn btn-green"
-href="https://open.spotify.com/artist/31kKDDhL8mE6h644z6Kdab"
-target="_blank"
-rel="noopener noreferrer">
-
-<svg aria-hidden="true">
-<use href="#spotify"></use>
-</svg>
-
-Seguir Rita Cabrita
-
-</a>
-
-</section>
-
-</main>
-
-<!-- RODAPÉ -->
-
-<footer>
-
-<a href="#inicio">
-
-<img
-src="logo.webp"
-alt="Rita Cabrita"
-class="footer-logo"
-loading="lazy">
-
-</a>
-
-<div class="footer-links">
-
-<a href="#inicio">Início</a>
-
-<a href="#musicas">Músicas</a>
-
-<a href="#sobre">Sobre</a>
-
-<a href="https://open.spotify.com/artist/31kKDDhL8mE6h644z6Kdab"
-target="_blank"
-rel="noopener noreferrer">
-
-Spotify
-
-</a>
-
-</div>
-
-<p>
-
-© 2026 Rita Cabrita.<br>
-Todos os direitos reservados.
-
-</p>
-
-</footer>
+    </footer>
 
 </body>
 </html>
